@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #ffffff; /* Crisp pure white */
+    --foreground: #090d16; /* Deep dark slate navy text for maximum contrast */
+    --border: #cbd5e1;     /* Clean visible light borders */
+    --input: #cbd5e1;
+    --ring: #2563eb;       /* Brilliant royal blue active focus */
+    --radius: 1.25rem;
+    --card-bg: #f8fafc;    /* Clean light slate card */
+    --card-border: #cbd5e1;
+    --input-bg: #ffffff;   /* Pure white inputs in light theme */
+    --input-border: #cbd5e1;
+    --accent-active: #2563eb;
+  }
+
+  .dark {
+    --background: #030712; /* Deepest cyber midnight black-blue background */
+    --foreground: #ffffff; /* Radiant pure white text */
+    --border: #1e293b;     /* Slate-800 borders, crisp and visible */
+    --input: #1e293b;
+    --ring: #06b6d4;       /* Neon cyber cyan / electric teal active ring */
+    --radius: 1.25rem;
+    --card-bg: #0b0f19;    /* Cyber deep navy-black cards */
+    --card-border: #1e293b;
+    --input-bg: #000000;   /* Pitch black inputs in dark theme */
+    --input-border: #1e293b;
+    --accent-active: #06b6d4;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-coffee-800 selection:text-coffee-100;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: hidden;
+  }
+
+  /* Cozy organic tactile scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-coffee-850 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-coffee-700;
+  }
+}
+
+/* Touch targets */
+.touch-target {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+/* Cozy slow pulse for cooked plates in KDS */
+@keyframes cozy-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(101, 130, 100, 0.15);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.01);
+    box-shadow: 0 0 10px 2px rgba(101, 130, 100, 0.05);
+  }
+}
+
+.animate-cozy-pulse {
+  animation: cozy-pulse 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Matte premium panel cards */
+.cozy-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  @apply transition-all rounded-3xl;
+}
+.cozy-card:hover {
+  border-color: var(--ring);
+}
+
+.cozy-input {
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--foreground);
+  @apply rounded-2xl p-4 text-xs transition-all focus:outline-none;
+}
+.cozy-input:focus {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 2px var(--ring);
+}
